@@ -1,11 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { format } from "prettier";
 
-// 큐브 무기 확률표 → 옵션별 수치 그룹 JSON
-// - 잠재옵션: 160레벨 이상 / 에디셔널 잠재옵션: 170~200 전체
+// 큐브 잠재옵션 확률표 → 옵션별 수치 그룹 JSON
+// - 무기 잠재옵션: 160레벨 이상 / 무기 에디셔널 잠재옵션: 170~200 전체
+// - 보조무기 잠재옵션: 100레벨 이상 (마스터리 대상 아님, 데이터만 보관)
 // 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
-// 실행: node scripts/build-weapon-potential.mjs
+// 실행: node scripts/build-potential-data.mjs
 //
 // 출력 형태
 // - options: { [key]: { label, unit } } — unit은 "%" 또는 ""
@@ -20,12 +22,20 @@ const SOURCES = [
   {
     url: "https://m.nexon.com/probability/5797?language=ko",
     output: "potential/weapon.json",
+    slot: "무기",
     minLevel: 160,
   },
   {
     url: "https://m.nexon.com/probability/6258?language=ko",
     output: "additional-potential/weapon.json",
+    slot: "무기",
     minLevel: 0,
+  },
+  {
+    url: "https://m.nexon.com/probability/5799?language=ko",
+    output: "potential/sub-weapon.json",
+    slot: "보조무기",
+    minLevel: 100,
   },
 ];
 // 표 헤더 첫 칸 — 잠재·에디셔널 페이지 표기가 다름
@@ -64,7 +74,7 @@ const decode = (s) =>
 const cellText = (td) => decode(td).replace(/\s+/g, "");
 const toNumber = (s) => Number(s?.replace(/[%,]/g, ""));
 
-for (const { url, output, minLevel } of SOURCES) {
+for (const { url, output, slot, minLevel } of SOURCES) {
   const html = await (await fetch(url)).text();
   const rows = [...html.matchAll(/<tr[\s\S]*?<\/tr>/g)].map(([tr]) =>
     [...tr.matchAll(/<td[\s\S]*?<\/td>/g)].map(([td]) => cellText(td)),
@@ -79,7 +89,9 @@ for (const { url, output, minLevel } of SOURCES) {
     if (HEADER_LABELS.includes(row[0])) {
       const tier = TIERS[row[1]];
       const level = Number(
-        row[row.indexOf("장비분류/레벨") + 1]?.match(/^무기(\d+)$/)?.[1],
+        row[row.indexOf("장비분류/레벨") + 1]?.match(
+          new RegExp(`^${slot}(\\d+)$`),
+        )?.[1],
       );
       current = null;
       if (!tier || !(level >= minLevel)) continue;
@@ -114,7 +126,11 @@ for (const { url, output, minLevel } of SOURCES) {
 
   const file = path.join(DATA_DIR, output);
   mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify({ options, levels }));
+  // 커밋된 파일과 같은 포맷 — 재실행 시 내용이 같으면 diff 없음
+  writeFileSync(
+    file,
+    await format(JSON.stringify({ options, levels }), { parser: "json" }),
+  );
   console.log(
     `${output}: ${Object.keys(levels).join(", ")} → ${path.relative(process.cwd(), file)}`,
   );

@@ -87,6 +87,50 @@ describe("resolvePotentialMastery", () => {
     ).toEqual([null]);
   });
 
+  it("에디셔널은 % 옵션에만 보너스를 준다", () => {
+    const additional = { ...weapon200, kind: "additional" as const };
+    // 17.5 = 15.5 + 1포인트, 최대 HP는 고정 수치라 대상 아님
+    expect(
+      resolvePotentialMastery({
+        ...additional,
+        points: 1,
+        options: opts(
+          ["물리 대미지", "17.5%"],
+          ["최대 HP", "12441"],
+          ["물리 대미지", "9.9%"],
+        ),
+      }),
+    ).toEqual([{ base: 15.5, bonus: 2 }, null, null]);
+    // 고정 수치 줄에 보너스가 붙은 것처럼 보이는 값은 성립하지 않음
+    expect(
+      resolvePotentialMastery({
+        ...additional,
+        points: 1,
+        options: opts(["물리 대미지", "15.5%"], ["최대 HP", "12443"]),
+      }),
+    ).toEqual([null, null]);
+  });
+
+  it("한 줄에 최대 2포인트까지만 분배한다", () => {
+    // 첫째 줄 12.4 + 3포인트 / 셋째 줄 14.4 + 1포인트 분배는 줄당 상한 초과라 제외
+    expect(
+      resolvePotentialMastery({
+        ...weapon200,
+        kind: "additional",
+        points: 6,
+        options: opts(
+          ["마법 대미지", "18.40%"],
+          ["마법 대미지", "10.30%"],
+          ["마법 대미지", "16.40%"],
+        ),
+      }),
+    ).toEqual([
+      { base: 14.4, bonus: 4 },
+      { base: 6.3, bonus: 4 },
+      { base: 12.4, bonus: 4 },
+    ]);
+  });
+
   it("분배가 여러 가지로 성립하면 줄을 확정하지 않는다", () => {
     // 명중률 6.3 / 6.9는 각각 기본값이거나 4.3 / 4.9 + 1포인트일 수 있음
     expect(

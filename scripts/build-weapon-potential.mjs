@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // 큐브 무기 확률표 → 옵션별 수치 그룹 JSON
-// - 잠재옵션: 160레벨 이상
+// - 잠재옵션: 160레벨 이상 / 에디셔널 잠재옵션: 170~200 전체
 // 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
 // 실행: node scripts/build-weapon-potential.mjs
 //
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // - options: { [key]: { label, unit } } — unit은 "%" 또는 ""
 // - levels: { [레벨]: { [등급]: { first, secondary } } }
 //   first/secondary: [{ key, chance, values }] — chance는 values 각 수치 하나의 확률
-//   잠재옵션 secondary는 하위 등급 범위가 섞여 같은 key가 확률 구간별로 여러 번 등장함
+//   잠재옵션 secondary는 하위 등급 범위가 섞여 같은 key가 확률 구간별로 여러 번 등장함 (에디셔널은 없음)
 const DATA_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../src/entities/item/model/data",
@@ -22,9 +22,14 @@ const SOURCES = [
     output: "potential/weapon.json",
     minLevel: 160,
   },
+  {
+    url: "https://m.nexon.com/probability/6258?language=ko",
+    output: "additional-potential/weapon.json",
+    minLevel: 0,
+  },
 ];
-// 표 헤더 첫 칸
-const HEADER_LABELS = ["잠재옵션등급"];
+// 표 헤더 첫 칸 — 잠재·에디셔널 페이지 표기가 다름
+const HEADER_LABELS = ["잠재옵션등급", "에디셔널잠재능력등급"];
 
 const TIERS = {
   레어: "rare",

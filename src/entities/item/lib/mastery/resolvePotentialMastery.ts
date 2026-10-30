@@ -1,3 +1,4 @@
+import weaponAdditionalPotential from "../../model/data/additional-potential/weapon.json";
 import weaponPotential from "../../model/data/potential/weapon.json";
 import { POTENTIAL_GRADE_MAP } from "../grade/gradeConstants";
 import { parseNumericOptionValue } from "../options/parseOptionValues";
@@ -18,7 +19,7 @@ export type PotentialKind = "potential" | "additional";
 
 const TABLES: Record<PotentialKind, Record<string, PotentialTable>> = {
   potential: { 무기: weaponPotential },
-  additional: {},
+  additional: { 무기: weaponAdditionalPotential },
 };
 
 // 마스터리 포인트 1당 증가량 (%p) — 잠재·에디셔널 공통, % 옵션에만 적용

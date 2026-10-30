@@ -1,0 +1,252 @@
+{
+  "options": {
+    "critRate": { "label": "치명타확률", "unit": "%" },
+    "bossDefense": { "label": "보스방어력", "unit": "%" },
+    "maxHp": { "label": "최대HP", "unit": "" },
+    "maxMp": { "label": "최대MP", "unit": "" },
+    "mesoGain": { "label": "메소획득량", "unit": "%" },
+    "dropRate": { "label": "아이템드롭률", "unit": "%" },
+    "hpRecovery": { "label": "HP회복력", "unit": "" },
+    "mpRecovery": { "label": "MP회복력", "unit": "" }
+  },
+  "levels": {
+    "0": {
+      "rare": {
+        "first": [
+          { "key": "critRate", "chance": 9.5222, "values": [2.2, 2.1] },
+          {
+            "key": "bossDefense",
+            "chance": 2.77722,
+            "values": [1.6, 1.58, 1.56, 1.54, 1.52, 1.5]
+          },
+          {
+            "key": "maxHp",
+            "chance": 2.43002,
+            "values": [700, 680, 660, 640, 620, 601]
+          },
+          {
+            "key": "maxMp",
+            "chance": 2.12623,
+            "values": [300, 290, 280, 270, 260, 251]
+          },
+          { "key": "mesoGain", "chance": 3.721, "values": [3.5, 3.4, 3.3] },
+          { "key": "dropRate", "chance": 3.25597, "values": [3.5, 3.4, 3.3] },
+          { "key": "hpRecovery", "chance": 8.543, "values": [18] },
+          { "key": "mpRecovery", "chance": 7.4791, "values": [8] }
+        ],
+        "secondary": [
+          { "key": "critRate", "chance": 9.5222, "values": [2.2, 2.1] },
+          {
+            "key": "bossDefense",
+            "chance": 2.77722,
+            "values": [1.6, 1.58, 1.56, 1.54, 1.52, 1.5]
+          },
+          {
+            "key": "maxHp",
+            "chance": 2.43002,
+            "values": [700, 680, 660, 640, 620, 601]
+          },
+          {
+            "key": "maxMp",
+            "chance": 2.12623,
+            "values": [300, 290, 280, 270, 260, 251]
+          },
+          { "key": "mesoGain", "chance": 3.721, "values": [3.5, 3.4, 3.3] },
+          { "key": "dropRate", "chance": 3.25597, "values": [3.5, 3.4, 3.3] },
+          { "key": "hpRecovery", "chance": 8.543, "values": [18] },
+          { "key": "mpRecovery", "chance": 7.4791, "values": [8] }
+        ]
+      },
+      "epic": {
+        "first": [
+          {
+            "key": "critRate",
+            "chance": 3.80888,
+            "values": [3.5, 3.4, 3.3, 3.2, 3.1]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 2.77722,
+            "values": [3.2, 3.18, 3.16, 3.14, 3.12, 3.1]
+          },
+          {
+            "key": "maxHp",
+            "chance": 2.43002,
+            "values": [3500, 3400, 3300, 3200, 3100, 3001]
+          },
+          {
+            "key": "maxMp",
+            "chance": 2.12623,
+            "values": [1000, 980, 960, 940, 920, 901]
+          },
+          {
+            "key": "mesoGain",
+            "chance": 2.2326,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          {
+            "key": "dropRate",
+            "chance": 1.95358,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          { "key": "hpRecovery", "chance": 4.2715, "values": [32, 31] },
+          { "key": "mpRecovery", "chance": 3.73955, "values": [17, 16] }
+        ],
+        "secondary": [
+          {
+            "key": "critRate",
+            "chance": 1.90444,
+            "values": [3.5, 3.4, 3.3, 3.2, 3.1]
+          },
+          { "key": "critRate", "chance": 4.7611, "values": [2.2, 2.1] },
+          {
+            "key": "bossDefense",
+            "chance": 1.38861,
+            "values": [
+              3.2, 3.18, 3.16, 3.14, 3.12, 3.1, 1.6, 1.58, 1.56, 1.54, 1.52, 1.5
+            ]
+          },
+          {
+            "key": "maxHp",
+            "chance": 1.21501,
+            "values": [
+              3500, 3400, 3300, 3200, 3100, 3001, 700, 680, 660, 640, 620, 601
+            ]
+          },
+          {
+            "key": "maxMp",
+            "chance": 1.06312,
+            "values": [
+              1000, 980, 960, 940, 920, 901, 300, 290, 280, 270, 260, 251
+            ]
+          },
+          {
+            "key": "mesoGain",
+            "chance": 1.1163,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          { "key": "mesoGain", "chance": 1.8605, "values": [3.5, 3.4, 3.3] },
+          {
+            "key": "dropRate",
+            "chance": 0.97679,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          { "key": "dropRate", "chance": 1.62798, "values": [3.5, 3.4, 3.3] },
+          { "key": "hpRecovery", "chance": 2.13575, "values": [32, 31] },
+          { "key": "hpRecovery", "chance": 4.2715, "values": [18] },
+          { "key": "mpRecovery", "chance": 1.86978, "values": [17, 16] },
+          { "key": "mpRecovery", "chance": 3.73955, "values": [8] }
+        ]
+      },
+      "unique": {
+        "first": [
+          {
+            "key": "critRate",
+            "chance": 3.17407,
+            "values": [5, 4.8, 4.6, 4.4, 4.2, 4.1]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 2.77722,
+            "values": [5.4, 5.34, 5.28, 5.22, 5.16, 5.1]
+          },
+          {
+            "key": "maxHp",
+            "chance": 2.43002,
+            "values": [4232, 4105, 3978, 3851, 3724, 3601]
+          },
+          {
+            "key": "maxMp",
+            "chance": 2.12623,
+            "values": [1693, 1634, 1575, 1516, 1457, 1401]
+          },
+          {
+            "key": "mesoGain",
+            "chance": 2.79075,
+            "values": [6.7, 6.5, 6.3, 6.1]
+          },
+          {
+            "key": "dropRate",
+            "chance": 2.44198,
+            "values": [6.7, 6.5, 6.3, 6.1]
+          },
+          {
+            "key": "hpRecovery",
+            "chance": 2.13575,
+            "values": [57, 55, 53, 51]
+          },
+          { "key": "mpRecovery", "chance": 2.49303, "values": [23, 22, 21] }
+        ],
+        "secondary": [
+          {
+            "key": "critRate",
+            "chance": 1.05802,
+            "values": [5, 4.8, 4.6, 4.4, 4.2, 4.1]
+          },
+          {
+            "key": "critRate",
+            "chance": 1.26963,
+            "values": [3.5, 3.4, 3.3, 3.2, 3.1]
+          },
+          { "key": "critRate", "chance": 3.17407, "values": [2.2, 2.1] },
+          {
+            "key": "bossDefense",
+            "chance": 0.92574,
+            "values": [
+              5.4, 5.34, 5.28, 5.22, 5.16, 5.1, 3.2, 3.18, 3.16, 3.14, 3.12,
+              3.1, 1.6, 1.58, 1.56, 1.54, 1.52, 1.5
+            ]
+          },
+          {
+            "key": "maxHp",
+            "chance": 0.81001,
+            "values": [
+              4232, 4105, 3978, 3851, 3724, 3601, 3500, 3400, 3300, 3200, 3100,
+              3001, 700, 680, 660, 640, 620, 601
+            ]
+          },
+          {
+            "key": "maxMp",
+            "chance": 0.70874,
+            "values": [
+              1693, 1634, 1575, 1516, 1457, 1401, 1000, 980, 960, 940, 920, 901,
+              300, 290, 280, 270, 260, 251
+            ]
+          },
+          {
+            "key": "mesoGain",
+            "chance": 0.93025,
+            "values": [6.7, 6.5, 6.3, 6.1]
+          },
+          {
+            "key": "mesoGain",
+            "chance": 0.7442,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          { "key": "mesoGain", "chance": 1.24033, "values": [3.5, 3.4, 3.3] },
+          {
+            "key": "dropRate",
+            "chance": 0.81399,
+            "values": [6.7, 6.5, 6.3, 6.1]
+          },
+          {
+            "key": "dropRate",
+            "chance": 0.65119,
+            "values": [4.5, 4.4, 4.3, 4.2, 4.1]
+          },
+          { "key": "dropRate", "chance": 1.08532, "values": [3.5, 3.4, 3.3] },
+          {
+            "key": "hpRecovery",
+            "chance": 0.71192,
+            "values": [57, 55, 53, 51]
+          },
+          { "key": "hpRecovery", "chance": 1.42383, "values": [32, 31] },
+          { "key": "hpRecovery", "chance": 2.84767, "values": [18] },
+          { "key": "mpRecovery", "chance": 0.83101, "values": [23, 22, 21] },
+          { "key": "mpRecovery", "chance": 1.24652, "values": [17, 16] },
+          { "key": "mpRecovery", "chance": 2.49303, "values": [8] }
+        ]
+      }
+    }
+  }
+}

@@ -10,6 +10,9 @@ import { format } from "prettier";
 //   "180": 200제 외 엠블렘, 보조무기(180제만 에디셔널 부여 가능)
 //   "200": 200제 엠블렘, 감시자의 눈(반지), 모방된 신의 매듭(목걸이) — 슬롯이 아니라 아이템 이름으로 매핑
 // - 벨트 잠재옵션·에디셔널 잠재옵션: 200레벨만
+// - 기계심장 잠재옵션: levels key가 레벨이 아니라 기계심장 등급(2·3·5), 유니크까지만 존재
+//   API에 등급 필드가 없어 heart_name으로 매핑 필요
+// - 기타(링) 잠재옵션: 레벨 구분이 없어 levels "0" 하나에 저장, 유니크까지만 존재
 // - 엠블렘 묶음 잠재옵션: 같은 방식 — "180": 180제 엠블렘 / "200": 에디셔널과 같은 대상 (보조무기는 별도 표)
 // 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
 // 실행: node scripts/build-potential-data.mjs
@@ -73,6 +76,18 @@ const SOURCES = [
     slot: "벨트",
     minLevel: 200,
   },
+  {
+    url: "https://m.nexon.com/probability/5806?language=ko",
+    output: "potential/heart.json",
+    slot: "기계심장",
+    minLevel: 0,
+  },
+  {
+    url: "https://m.nexon.com/probability/5809?language=ko",
+    output: "potential/ring.json",
+    headerLevels: { 링: 0 },
+    minLevel: 0,
+  },
 ];
 // 표 헤더 첫 칸 — 잠재·에디셔널 페이지 표기가 다름
 const HEADER_LABELS = ["잠재옵션등급", "에디셔널잠재능력등급"];
@@ -99,6 +114,8 @@ const STAT_KEYS = {
   MP회복력: "mpRecovery",
   보스공격력: "bossDamage",
   경험치획득량: "expGain",
+  메소획득량: "mesoGain",
+  아이템드롭률: "dropRate",
 };
 
 const decode = (s) =>
@@ -126,7 +143,11 @@ for (const { url, output, slot, headerLevels, minLevel } of SOURCES) {
     // 표 헤더: [잠재옵션등급, 레전더리, (빈칸), 장비분류/레벨, 무기200]
     if (HEADER_LABELS.includes(row[0])) {
       const tier = TIERS[row[1]];
-      const target = row[row.indexOf("장비분류/레벨") + 1];
+      // 기계심장은 "장비분류/등급" — 값의 숫자가 레벨 대신 기계심장 등급 / 링은 "장비분류"만 있음
+      const target =
+        row[
+          row.findIndex((cell) => /^장비분류(\/(레벨|등급))?$/.test(cell)) + 1
+        ];
       const level = headerLevels
         ? headerLevels[target]
         : Number(target?.match(new RegExp(`^${slot}(\\d+)$`))?.[1]);

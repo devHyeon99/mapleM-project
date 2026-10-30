@@ -1,0 +1,527 @@
+{
+  "options": {
+    "evasion": { "label": "회피율", "unit": "%" },
+    "accuracy": { "label": "명중률", "unit": "%" },
+    "bossDefense": { "label": "보스방어력", "unit": "%" },
+    "critRate": { "label": "치명타확률", "unit": "%" },
+    "critResistance": { "label": "치명타저항", "unit": "%" },
+    "physicalDamage": { "label": "물리대미지", "unit": "%" },
+    "magicDamage": { "label": "마법대미지", "unit": "%" }
+  },
+  "levels": {
+    "180": {
+      "rare": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [5.1, 4.9, 4.7, 4.5] },
+          { "key": "accuracy", "chance": 4.5, "values": [1.2, 1.1, 1, 0.9] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.1, 2, 1.9, 1.8]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [1.9, 1.8, 1.7, 1.6] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [1.3, 1.2, 1.1, 1]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [3.7, 3.5, 3.4, 3.3]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 2.25,
+            "values": [3.7, 3.5, 3.4, 3.3]
+          }
+        ],
+        "secondary": [
+          { "key": "evasion", "chance": 5, "values": [5.1, 4.9, 4.7, 4.5] },
+          { "key": "accuracy", "chance": 4.5, "values": [1.2, 1.1, 1, 0.9] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.1, 2, 1.9, 1.8]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [1.9, 1.8, 1.7, 1.6] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [1.3, 1.2, 1.1, 1]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [3.7, 3.5, 3.4, 3.3]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 2.25,
+            "values": [3.7, 3.5, 3.4, 3.3]
+          }
+        ]
+      },
+      "epic": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [5.8, 5.6, 5.4, 5.2] },
+          { "key": "accuracy", "chance": 4.5, "values": [1.7, 1.6, 1.5, 1.4] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.5, 2.4, 2.3, 2.2]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [2.3, 2.2, 2.1, 2] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [1.7, 1.6, 1.5, 1.4]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [4.3, 4.2, 4, 3.8]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [4.3, 4.2, 4, 3.8] }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 2.5,
+            "values": [5.8, 5.6, 5.4, 5.2, 5.1, 4.9, 4.7, 4.5]
+          },
+          {
+            "key": "accuracy",
+            "chance": 2.25,
+            "values": [1.7, 1.6, 1.5, 1.4, 1.2, 1.1, 1, 0.9]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 2.125,
+            "values": [2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.8]
+          },
+          {
+            "key": "critRate",
+            "chance": 1.875,
+            "values": [2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6]
+          },
+          {
+            "key": "critResistance",
+            "chance": 1.5,
+            "values": [1.7, 1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 1.125,
+            "values": [4.3, 4.2, 4, 3.8, 3.7, 3.5, 3.4, 3.3]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 1.125,
+            "values": [4.3, 4.2, 4, 3.8, 3.7, 3.5, 3.4, 3.3]
+          }
+        ]
+      },
+      "unique": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [6.6, 6.3, 6.1, 5.9] },
+          { "key": "accuracy", "chance": 4.5, "values": [2.2, 2.1, 2, 1.9] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.9, 2.8, 2.7, 2.6]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [2.7, 2.6, 2.5, 2.4] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [2.1, 2, 1.9, 1.8]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [4.9, 4.8, 4.6, 4.4]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 2.25,
+            "values": [4.9, 4.8, 4.6, 4.4]
+          }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 1.66667,
+            "values": [
+              6.6, 6.3, 6.1, 5.9, 5.8, 5.6, 5.4, 5.2, 5.1, 4.9, 4.7, 4.5
+            ]
+          },
+          {
+            "key": "accuracy",
+            "chance": 1.5,
+            "values": [2.2, 2.1, 2, 1.9, 1.7, 1.6, 1.5, 1.4, 1.2, 1.1, 1, 0.9]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 1.41667,
+            "values": [2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.8]
+          },
+          {
+            "key": "critRate",
+            "chance": 1.25,
+            "values": [2.7, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6]
+          },
+          {
+            "key": "critResistance",
+            "chance": 1,
+            "values": [2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 0.75,
+            "values": [4.9, 4.8, 4.6, 4.4, 4.3, 4.2, 4, 3.8, 3.7, 3.5, 3.4, 3.3]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 0.75,
+            "values": [4.9, 4.8, 4.6, 4.4, 4.3, 4.2, 4, 3.8, 3.7, 3.5, 3.4, 3.3]
+          }
+        ]
+      },
+      "legendary": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [8, 7.5, 7.1, 6.7] },
+          { "key": "accuracy", "chance": 4.5, "values": [2.6, 2.5, 2.4, 2.3] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [3.6, 3.4, 3.2, 3]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [3.3, 3.2, 3, 2.8] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [2.6, 2.5, 2.3, 2.2]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [5.7, 5.4, 5.2, 5]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [5.7, 5.4, 5.2, 5] }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 1.25,
+            "values": [
+              8, 7.5, 7.1, 6.7, 6.6, 6.3, 6.1, 5.9, 5.8, 5.6, 5.4, 5.2, 5.1,
+              4.9, 4.7, 4.5
+            ]
+          },
+          {
+            "key": "accuracy",
+            "chance": 1.125,
+            "values": [
+              2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.7, 1.6, 1.5, 1.4, 1.2,
+              1.1, 1, 0.9
+            ]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 1.0625,
+            "values": [
+              3.6, 3.4, 3.2, 3, 2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2,
+              1.9, 1.8
+            ]
+          },
+          {
+            "key": "critRate",
+            "chance": 0.9375,
+            "values": [
+              3.3, 3.2, 3, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.8,
+              1.7, 1.6
+            ]
+          },
+          {
+            "key": "critResistance",
+            "chance": 0.75,
+            "values": [
+              2.6, 2.5, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.3,
+              1.2, 1.1, 1
+            ]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 0.5625,
+            "values": [
+              5.7, 5.4, 5.2, 5, 4.9, 4.8, 4.6, 4.4, 4.3, 4.2, 4, 3.8, 3.7, 3.5,
+              3.4, 3.3
+            ]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 0.5625,
+            "values": [
+              5.7, 5.4, 5.2, 5, 4.9, 4.8, 4.6, 4.4, 4.3, 4.2, 4, 3.8, 3.7, 3.5,
+              3.4, 3.3
+            ]
+          }
+        ]
+      }
+    },
+    "200": {
+      "rare": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [7.1, 6.6, 6.1, 5.6] },
+          { "key": "accuracy", "chance": 4.5, "values": [1.6, 1.5, 1.4, 1.3] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.9, 2.7, 2.5, 2.3]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [2.6, 2.4, 2.2, 2] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [1.9, 1.7, 1.6, 1.5]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [5.1, 4.8, 4.4, 4]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [5.1, 4.8, 4.4, 4] }
+        ],
+        "secondary": [
+          { "key": "evasion", "chance": 5, "values": [7.1, 6.6, 6.1, 5.6] },
+          { "key": "accuracy", "chance": 4.5, "values": [1.6, 1.5, 1.4, 1.3] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [2.9, 2.7, 2.5, 2.3]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [2.6, 2.4, 2.2, 2] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [1.9, 1.7, 1.6, 1.5]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [5.1, 4.8, 4.4, 4]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [5.1, 4.8, 4.4, 4] }
+        ]
+      },
+      "epic": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [8.1, 7.8, 7.5, 7.2] },
+          { "key": "accuracy", "chance": 4.5, "values": [2.1, 2, 1.9, 1.8] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [3.5, 3.4, 3.2, 3]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [3.2, 3.1, 2.9, 2.7] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [2.3, 2.2, 2.1, 2]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [6.3, 6, 5.6, 5.2]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [6.3, 6, 5.6, 5.2] }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 2.5,
+            "values": [8.1, 7.8, 7.5, 7.2, 7.1, 6.6, 6.1, 5.6]
+          },
+          {
+            "key": "accuracy",
+            "chance": 2.25,
+            "values": [2.1, 2, 1.9, 1.8, 1.6, 1.5, 1.4, 1.3]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 2.125,
+            "values": [3.5, 3.4, 3.2, 3, 2.9, 2.7, 2.5, 2.3]
+          },
+          {
+            "key": "critRate",
+            "chance": 1.875,
+            "values": [3.2, 3.1, 2.9, 2.7, 2.6, 2.4, 2.2, 2]
+          },
+          {
+            "key": "critResistance",
+            "chance": 1.5,
+            "values": [2.3, 2.2, 2.1, 2, 1.9, 1.7, 1.6, 1.5]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 1.125,
+            "values": [6.3, 6, 5.6, 5.2, 5.1, 4.8, 4.4, 4]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 1.125,
+            "values": [6.3, 6, 5.6, 5.2, 5.1, 4.8, 4.4, 4]
+          }
+        ]
+      },
+      "unique": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [9.2, 8.8, 8.5, 8.2] },
+          { "key": "accuracy", "chance": 4.5, "values": [2.6, 2.5, 2.4, 2.3] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [4, 3.8, 3.7, 3.6]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [3.7, 3.5, 3.4, 3.3] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [2.8, 2.6, 2.5, 2.4]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [7.5, 7.2, 6.8, 6.4]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 2.25,
+            "values": [7.5, 7.2, 6.8, 6.4]
+          }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 1.66667,
+            "values": [
+              9.2, 8.8, 8.5, 8.2, 8.1, 7.8, 7.5, 7.2, 7.1, 6.6, 6.1, 5.6
+            ]
+          },
+          {
+            "key": "accuracy",
+            "chance": 1.5,
+            "values": [2.6, 2.5, 2.4, 2.3, 2.1, 2, 1.9, 1.8, 1.6, 1.5, 1.4, 1.3]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 1.41667,
+            "values": [4, 3.8, 3.7, 3.6, 3.5, 3.4, 3.2, 3, 2.9, 2.7, 2.5, 2.3]
+          },
+          {
+            "key": "critRate",
+            "chance": 1.25,
+            "values": [3.7, 3.5, 3.4, 3.3, 3.2, 3.1, 2.9, 2.7, 2.6, 2.4, 2.2, 2]
+          },
+          {
+            "key": "critResistance",
+            "chance": 1,
+            "values": [2.8, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.7, 1.6, 1.5]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 0.75,
+            "values": [7.5, 7.2, 6.8, 6.4, 6.3, 6, 5.6, 5.2, 5.1, 4.8, 4.4, 4]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 0.75,
+            "values": [7.5, 7.2, 6.8, 6.4, 6.3, 6, 5.6, 5.2, 5.1, 4.8, 4.4, 4]
+          }
+        ]
+      },
+      "legendary": {
+        "first": [
+          { "key": "evasion", "chance": 5, "values": [11.2, 10.5, 9.9, 9.3] },
+          { "key": "accuracy", "chance": 4.5, "values": [3, 2.9, 2.8, 2.7] },
+          {
+            "key": "bossDefense",
+            "chance": 4.25,
+            "values": [5, 4.7, 4.4, 4.1]
+          },
+          { "key": "critRate", "chance": 3.75, "values": [4.6, 4.4, 4.1, 3.8] },
+          {
+            "key": "critResistance",
+            "chance": 3,
+            "values": [3.6, 3.3, 3.1, 2.9]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 2.25,
+            "values": [8.7, 8.4, 8, 7.6]
+          },
+          { "key": "magicDamage", "chance": 2.25, "values": [8.7, 8.4, 8, 7.6] }
+        ],
+        "secondary": [
+          {
+            "key": "evasion",
+            "chance": 1.25,
+            "values": [
+              11.2, 10.5, 9.9, 9.3, 9.2, 8.8, 8.5, 8.2, 8.1, 7.8, 7.5, 7.2, 7.1,
+              6.6, 6.1, 5.6
+            ]
+          },
+          {
+            "key": "accuracy",
+            "chance": 1.125,
+            "values": [
+              3, 2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.1, 2, 1.9, 1.8, 1.6, 1.5,
+              1.4, 1.3
+            ]
+          },
+          {
+            "key": "bossDefense",
+            "chance": 1.0625,
+            "values": [
+              5, 4.7, 4.4, 4.1, 4, 3.8, 3.7, 3.6, 3.5, 3.4, 3.2, 3, 2.9, 2.7,
+              2.5, 2.3
+            ]
+          },
+          {
+            "key": "critRate",
+            "chance": 0.9375,
+            "values": [
+              4.6, 4.4, 4.1, 3.8, 3.7, 3.5, 3.4, 3.3, 3.2, 3.1, 2.9, 2.7, 2.6,
+              2.4, 2.2, 2
+            ]
+          },
+          {
+            "key": "critResistance",
+            "chance": 0.75,
+            "values": [
+              3.6, 3.3, 3.1, 2.9, 2.8, 2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9,
+              1.7, 1.6, 1.5
+            ]
+          },
+          {
+            "key": "physicalDamage",
+            "chance": 0.5625,
+            "values": [
+              8.7, 8.4, 8, 7.6, 7.5, 7.2, 6.8, 6.4, 6.3, 6, 5.6, 5.2, 5.1, 4.8,
+              4.4, 4
+            ]
+          },
+          {
+            "key": "magicDamage",
+            "chance": 0.5625,
+            "values": [
+              8.7, 8.4, 8, 7.6, 7.5, 7.2, 6.8, 6.4, 6.3, 6, 5.6, 5.2, 5.1, 4.8,
+              4.4, 4
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,6 +6,9 @@ import { format } from "prettier";
 // 큐브 잠재옵션 확률표 → 옵션별 수치 그룹 JSON
 // - 무기 잠재옵션: 160레벨 이상 / 무기 에디셔널 잠재옵션: 170~200 전체
 // - 보조무기 잠재옵션: 100레벨 이상 (마스터리 대상 아님, 데이터만 보관)
+// - 엠블렘 묶음 에디셔널 잠재옵션: 장비 여러 개가 표 두 개를 나눠 씀 → 표 단위로 levels "180"·"200"에 저장
+//   "180": 200제 외 엠블렘, 보조무기(180제만 에디셔널 부여 가능)
+//   "200": 200제 엠블렘, 감시자의 눈(반지), 모방된 신의 매듭(목걸이) — 슬롯이 아니라 아이템 이름으로 매핑
 // 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
 // 실행: node scripts/build-potential-data.mjs
 //
@@ -36,6 +39,16 @@ const SOURCES = [
     output: "potential/sub-weapon.json",
     slot: "보조무기",
     minLevel: 100,
+  },
+  {
+    url: "https://m.nexon.com/probability/6265?language=ko",
+    output: "additional-potential/emblem.json",
+    // 헤더가 "슬롯+레벨" 형식이 아니라 표기 그대로 레벨에 대응
+    headerLevels: {
+      "엠블렘,보조무기180": 180,
+      "엠블렘200/감시자의눈/모방된신의매듭": 200,
+    },
+    minLevel: 0,
   },
 ];
 // 표 헤더 첫 칸 — 잠재·에디셔널 페이지 표기가 다름
@@ -74,7 +87,7 @@ const decode = (s) =>
 const cellText = (td) => decode(td).replace(/\s+/g, "");
 const toNumber = (s) => Number(s?.replace(/[%,]/g, ""));
 
-for (const { url, output, slot, minLevel } of SOURCES) {
+for (const { url, output, slot, headerLevels, minLevel } of SOURCES) {
   const html = await (await fetch(url)).text();
   const rows = [...html.matchAll(/<tr[\s\S]*?<\/tr>/g)].map(([tr]) =>
     [...tr.matchAll(/<td[\s\S]*?<\/td>/g)].map(([td]) => cellText(td)),
@@ -88,11 +101,10 @@ for (const { url, output, slot, minLevel } of SOURCES) {
     // 표 헤더: [잠재옵션등급, 레전더리, (빈칸), 장비분류/레벨, 무기200]
     if (HEADER_LABELS.includes(row[0])) {
       const tier = TIERS[row[1]];
-      const level = Number(
-        row[row.indexOf("장비분류/레벨") + 1]?.match(
-          new RegExp(`^${slot}(\\d+)$`),
-        )?.[1],
-      );
+      const target = row[row.indexOf("장비분류/레벨") + 1];
+      const level = headerLevels
+        ? headerLevels[target]
+        : Number(target?.match(new RegExp(`^${slot}(\\d+)$`))?.[1]);
       current = null;
       if (!tier || !(level >= minLevel)) continue;
       current = (levels[level] ??= {})[tier] = { first: [], secondary: [] };

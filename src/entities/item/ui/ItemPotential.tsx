@@ -1,16 +1,34 @@
 import { CharacterItemEquipment } from "../model/types";
+import {
+  formatMasteryValue,
+  resolveItemMastery,
+} from "../lib/mastery/resolvePotentialMastery";
 import { ItemOptionSection } from "./ItemOptionSection";
 
 interface Props {
   item: CharacterItemEquipment;
 }
 
-export const ItemPotential = ({ item }: Props) => (
-  <ItemOptionSection
-    title="잠재능력"
-    options={item.item_potential_option}
-    grade={item.item_potential_option_grade}
-    masteryPoint={item.mastery_info?.potential_option_point}
-    withGradeBadge
-  />
-);
+export const ItemPotential = ({ item }: Props) => {
+  const options = item.item_potential_option ?? [];
+  // 마스터리 대상 장비 중 확률표 데이터가 있는 슬롯(현재 무기)만 줄별 보너스 표기
+  const bonuses = resolveItemMastery(item, "potential");
+
+  return (
+    <ItemOptionSection
+      title="잠재능력"
+      options={options.map((opt, i) => {
+        const bonus = bonuses[i];
+        return bonus
+          ? {
+              ...opt,
+              option_value: formatMasteryValue(bonus, opt.option_value),
+            }
+          : opt;
+      })}
+      grade={item.item_potential_option_grade}
+      masteryPoint={item.mastery_info?.potential_option_point}
+      withGradeBadge
+    />
+  );
+};

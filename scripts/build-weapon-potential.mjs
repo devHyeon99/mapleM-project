@@ -1,0 +1,116 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// 큐브 무기 확률표 → 옵션별 수치 그룹 JSON
+// - 잠재옵션: 160레벨 이상
+// 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
+// 실행: node scripts/build-weapon-potential.mjs
+//
+// 출력 형태
+// - options: { [key]: { label, unit } } — unit은 "%" 또는 ""
+// - levels: { [레벨]: { [등급]: { first, secondary } } }
+//   first/secondary: [{ key, chance, values }] — chance는 values 각 수치 하나의 확률
+//   잠재옵션 secondary는 하위 등급 범위가 섞여 같은 key가 확률 구간별로 여러 번 등장함
+const DATA_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../src/entities/item/model/data",
+);
+const SOURCES = [
+  {
+    url: "https://m.nexon.com/probability/5797?language=ko",
+    output: "potential/weapon.json",
+    minLevel: 160,
+  },
+];
+// 표 헤더 첫 칸
+const HEADER_LABELS = ["잠재옵션등급"];
+
+const TIERS = {
+  레어: "rare",
+  에픽: "epic",
+  유니크: "unique",
+  레전더리: "legendary",
+};
+
+// 기존 normalize-cube-data.mjs와 동일한 key — 미등록 옵션은 라벨 그대로 사용
+const STAT_KEYS = {
+  명중률: "accuracy",
+  물리대미지: "physicalDamage",
+  마법대미지: "magicDamage",
+  치명타확률: "critRate",
+  치명타저항: "critResistance",
+  보스방어력: "bossDefense",
+  회피율: "evasion",
+  최대HP: "maxHp",
+  최대MP: "maxMp",
+  HP회복력: "hpRecovery",
+  MP회복력: "mpRecovery",
+};
+
+const decode = (s) =>
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+// 공백 전부 제거 — Word 변환 HTML이라 셀 안 줄바꿈 위치가 제각각임
+const cellText = (td) => decode(td).replace(/\s+/g, "");
+const toNumber = (s) => Number(s?.replace(/[%,]/g, ""));
+
+for (const { url, output, minLevel } of SOURCES) {
+  const html = await (await fetch(url)).text();
+  const rows = [...html.matchAll(/<tr[\s\S]*?<\/tr>/g)].map(([tr]) =>
+    [...tr.matchAll(/<td[\s\S]*?<\/td>/g)].map(([td]) => cellText(td)),
+  );
+
+  const options = {};
+  const levels = {};
+  let current = null;
+
+  for (const row of rows) {
+    // 표 헤더: [잠재옵션등급, 레전더리, (빈칸), 장비분류/레벨, 무기200]
+    if (HEADER_LABELS.includes(row[0])) {
+      const tier = TIERS[row[1]];
+      const level = Number(
+        row[row.indexOf("장비분류/레벨") + 1]?.match(/^무기(\d+)$/)?.[1],
+      );
+      current = null;
+      if (!tier || !(level >= minLevel)) continue;
+      current = (levels[level] ??= {})[tier] = { first: [], secondary: [] };
+      continue;
+    }
+    if (!current) continue;
+
+    // 데이터 행: [옵션, 수치, 확률, (빈칸), 옵션, 수치, 확률] — 한쪽만 채워진 행 존재
+    for (const [side, [label, raw, chanceRaw]] of [
+      ["first", row.slice(0, 3)],
+      ["secondary", row.slice(4, 7)],
+    ]) {
+      const value = toNumber(raw);
+      const chance = toNumber(chanceRaw);
+      if (!label || label === "잠재옵션" || Number.isNaN(value + chance))
+        continue;
+
+      const key = STAT_KEYS[label] ?? label;
+      options[key] ??= { label, unit: raw.endsWith("%") ? "%" : "" };
+
+      // 직전 그룹과 key·확률이 같으면 수치만 추가, 다르면 새 그룹
+      const groups = current[side];
+      const last = groups.at(-1);
+      if (last?.key === key && last.chance === chance) last.values.push(value);
+      else groups.push({ key, chance, values: [value] });
+    }
+  }
+
+  if (Object.keys(levels).length === 0)
+    throw new Error(`${output} 파싱 실패 — 페이지 구조 변경 여부 확인 필요`);
+
+  const file = path.join(DATA_DIR, output);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify({ options, levels }));
+  console.log(
+    `${output}: ${Object.keys(levels).join(", ")} → ${path.relative(process.cwd(), file)}`,
+  );
+}

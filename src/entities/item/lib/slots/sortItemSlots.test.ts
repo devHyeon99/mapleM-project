@@ -51,13 +51,21 @@ const heart: HeartEquipment = {
 
 describe("sortItems", () => {
   it("한벌옷이 없으면 grid top/bottom 슬롯 순서를 사용한다", () => {
-    const result = sortItems([createEquipment("상의"), createEquipment("하의")], null, null);
-    expect(result.map((slot) => slot.slotName)).toEqual(EQUIP_SLOT_ORDER_GRID_TOPBOTTOM);
+    const result = sortItems(
+      [createEquipment("상의"), createEquipment("하의")],
+      null,
+      null,
+    );
+    expect(result.map((slot) => slot.slotName)).toEqual(
+      EQUIP_SLOT_ORDER_GRID_TOPBOTTOM,
+    );
   });
 
   it("한벌옷이 있으면 grid onepiece 슬롯 순서를 사용한다", () => {
     const result = sortItems([createEquipment("한벌옷")], null, null);
-    expect(result.map((slot) => slot.slotName)).toEqual(EQUIP_SLOT_ORDER_GRID_ONEPIECE);
+    expect(result.map((slot) => slot.slotName)).toEqual(
+      EQUIP_SLOT_ORDER_GRID_ONEPIECE,
+    );
     expect(result.find((slot) => slot.slotName === "상의")).toBeUndefined();
   });
 
@@ -74,13 +82,21 @@ describe("sortItems", () => {
 
 describe("sortItemsForList", () => {
   it("한벌옷이 없으면 list top/bottom 슬롯 순서를 사용한다", () => {
-    const result = sortItemsForList([createEquipment("상의"), createEquipment("하의")], null, null);
-    expect(result.map((slot) => slot.slotName)).toEqual(EQUIP_SLOT_ORDER_LIST_TOPBOTTOM);
+    const result = sortItemsForList(
+      [createEquipment("상의"), createEquipment("하의")],
+      null,
+      null,
+    );
+    expect(result.map((slot) => slot.slotName)).toEqual(
+      EQUIP_SLOT_ORDER_LIST_TOPBOTTOM,
+    );
   });
 
   it("한벌옷이 있으면 list onepiece 슬롯 순서를 사용한다", () => {
     const result = sortItemsForList([createEquipment("한벌옷")], null, null);
-    expect(result.map((slot) => slot.slotName)).toEqual(EQUIP_SLOT_ORDER_LIST_ONEPIECE);
+    expect(result.map((slot) => slot.slotName)).toEqual(
+      EQUIP_SLOT_ORDER_LIST_ONEPIECE,
+    );
     expect(result.find((slot) => slot.slotName === "상의")).toBeUndefined();
   });
 });

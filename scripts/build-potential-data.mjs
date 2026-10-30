@@ -48,7 +48,7 @@ const TIERS = {
   레전더리: "legendary",
 };
 
-// 기존 normalize-cube-data.mjs와 동일한 key — 미등록 옵션은 라벨 그대로 사용
+// 옵션 key — 미등록 옵션은 라벨 그대로 사용
 const STAT_KEYS = {
   명중률: "accuracy",
   물리대미지: "physicalDamage",

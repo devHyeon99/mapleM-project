@@ -1,0 +1,184 @@
+{
+  "options": {
+    "maxHp": { "label": "최대HP", "unit": "" },
+    "maxMp": { "label": "최대MP", "unit": "" },
+    "hpRecovery": { "label": "HP회복력", "unit": "" },
+    "mpRecovery": { "label": "MP회복력", "unit": "" },
+    "evasion": { "label": "회피율", "unit": "%" },
+    "bossDamage": { "label": "보스공격력", "unit": "%" }
+  },
+  "levels": {
+    "200": {
+      "rare": {
+        "first": [
+          { "key": "maxHp", "chance": 5, "values": [3750, 3563, 3375, 3187] },
+          { "key": "maxMp", "chance": 5, "values": [1346, 1278, 1211, 1144] },
+          { "key": "hpRecovery", "chance": 4.5, "values": [62, 59, 57, 55] },
+          { "key": "mpRecovery", "chance": 4.5, "values": [23, 22, 21, 20] },
+          { "key": "evasion", "chance": 3.5, "values": [5.5, 5.2, 4.9, 4.6] },
+          { "key": "bossDamage", "chance": 2.5, "values": [3.9, 3.7, 3.5, 3.3] }
+        ],
+        "secondary": [
+          { "key": "maxHp", "chance": 5, "values": [3750, 3563, 3375, 3187] },
+          { "key": "maxMp", "chance": 5, "values": [1346, 1278, 1211, 1144] },
+          { "key": "hpRecovery", "chance": 4.5, "values": [62, 59, 57, 55] },
+          { "key": "mpRecovery", "chance": 4.5, "values": [23, 22, 21, 20] },
+          { "key": "evasion", "chance": 3.5, "values": [5.5, 5.2, 4.9, 4.6] },
+          { "key": "bossDamage", "chance": 2.5, "values": [3.9, 3.7, 3.5, 3.3] }
+        ]
+      },
+      "epic": {
+        "first": [
+          { "key": "maxHp", "chance": 5, "values": [5193, 4934, 4674, 4414] },
+          { "key": "maxMp", "chance": 5, "values": [1864, 1770, 1677, 1584] },
+          { "key": "hpRecovery", "chance": 4.5, "values": [70, 67, 65, 63] },
+          { "key": "mpRecovery", "chance": 4.5, "values": [35, 34, 33, 32] },
+          { "key": "evasion", "chance": 3.5, "values": [7.8, 7.4, 7, 6.6] },
+          { "key": "bossDamage", "chance": 2.5, "values": [5.6, 5.3, 5, 4.7] }
+        ],
+        "secondary": [
+          {
+            "key": "maxHp",
+            "chance": 2.5,
+            "values": [5193, 4934, 4674, 4414, 3750, 3563, 3375, 3187]
+          },
+          {
+            "key": "maxMp",
+            "chance": 2.5,
+            "values": [1864, 1770, 1677, 1584, 1346, 1278, 1211, 1144]
+          },
+          {
+            "key": "hpRecovery",
+            "chance": 2.25,
+            "values": [70, 67, 65, 63, 62, 59, 57, 55]
+          },
+          {
+            "key": "mpRecovery",
+            "chance": 2.25,
+            "values": [35, 34, 33, 32, 23, 22, 21, 20]
+          },
+          {
+            "key": "evasion",
+            "chance": 1.75,
+            "values": [7.8, 7.4, 7, 6.6, 5.5, 5.2, 4.9, 4.6]
+          },
+          {
+            "key": "bossDamage",
+            "chance": 1.25,
+            "values": [5.6, 5.3, 5, 4.7, 3.9, 3.7, 3.5, 3.3]
+          }
+        ]
+      },
+      "unique": {
+        "first": [
+          { "key": "maxHp", "chance": 5, "values": [7189, 6830, 6470, 6110] },
+          { "key": "maxMp", "chance": 5, "values": [2582, 2452, 2323, 2194] },
+          { "key": "hpRecovery", "chance": 4.5, "values": [79, 77, 74, 71] },
+          { "key": "mpRecovery", "chance": 4.5, "values": [47, 46, 45, 44] },
+          { "key": "evasion", "chance": 3.5, "values": [11, 10.5, 9.9, 9.3] },
+          { "key": "bossDamage", "chance": 2.5, "values": [7.9, 7.5, 7.1, 6.7] }
+        ],
+        "secondary": [
+          {
+            "key": "maxHp",
+            "chance": 1.66667,
+            "values": [
+              7189, 6830, 6470, 6110, 5193, 4934, 4674, 4414, 3750, 3563, 3375,
+              3187
+            ]
+          },
+          {
+            "key": "maxMp",
+            "chance": 1.66667,
+            "values": [
+              2582, 2452, 2323, 2194, 1864, 1770, 1677, 1584, 1346, 1278, 1211,
+              1144
+            ]
+          },
+          {
+            "key": "hpRecovery",
+            "chance": 1.5,
+            "values": [79, 77, 74, 71, 70, 67, 65, 63, 62, 59, 57, 55]
+          },
+          {
+            "key": "mpRecovery",
+            "chance": 1.5,
+            "values": [47, 46, 45, 44, 35, 34, 33, 32, 23, 22, 21, 20]
+          },
+          {
+            "key": "evasion",
+            "chance": 1.16667,
+            "values": [11, 10.5, 9.9, 9.3, 7.8, 7.4, 7, 6.6, 5.5, 5.2, 4.9, 4.6]
+          },
+          {
+            "key": "bossDamage",
+            "chance": 0.83333,
+            "values": [7.9, 7.5, 7.1, 6.7, 5.6, 5.3, 5, 4.7, 3.9, 3.7, 3.5, 3.3]
+          }
+        ]
+      },
+      "legendary": {
+        "first": [
+          { "key": "maxHp", "chance": 5, "values": [9951, 9454, 8956, 8458] },
+          { "key": "maxMp", "chance": 5, "values": [3575, 3396, 3217, 3038] },
+          { "key": "hpRecovery", "chance": 4.5, "values": [89, 86, 83, 80] },
+          { "key": "mpRecovery", "chance": 4.5, "values": [59, 58, 57, 56] },
+          { "key": "evasion", "chance": 3.5, "values": [15.4, 14.6, 13.8, 13] },
+          {
+            "key": "bossDamage",
+            "chance": 2.5,
+            "values": [11.1, 10.6, 10, 9.4]
+          }
+        ],
+        "secondary": [
+          {
+            "key": "maxHp",
+            "chance": 1.25,
+            "values": [
+              9951, 9454, 8956, 8458, 7189, 6830, 6470, 6110, 5193, 4934, 4674,
+              4414, 3750, 3563, 3375, 3187
+            ]
+          },
+          {
+            "key": "maxMp",
+            "chance": 1.25,
+            "values": [
+              3575, 3396, 3217, 3038, 2582, 2452, 2323, 2194, 1864, 1770, 1677,
+              1584, 1346, 1278, 1211, 1144
+            ]
+          },
+          {
+            "key": "hpRecovery",
+            "chance": 1.125,
+            "values": [
+              89, 86, 83, 80, 79, 77, 74, 71, 70, 67, 65, 63, 62, 59, 57, 55
+            ]
+          },
+          {
+            "key": "mpRecovery",
+            "chance": 1.125,
+            "values": [
+              59, 58, 57, 56, 47, 46, 45, 44, 35, 34, 33, 32, 23, 22, 21, 20
+            ]
+          },
+          {
+            "key": "evasion",
+            "chance": 0.875,
+            "values": [
+              15.4, 14.6, 13.8, 13, 11, 10.5, 9.9, 9.3, 7.8, 7.4, 7, 6.6, 5.5,
+              5.2, 4.9, 4.6
+            ]
+          },
+          {
+            "key": "bossDamage",
+            "chance": 0.625,
+            "values": [
+              11.1, 10.6, 10, 9.4, 7.9, 7.5, 7.1, 6.7, 5.6, 5.3, 5, 4.7, 3.9,
+              3.7, 3.5, 3.3
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

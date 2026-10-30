@@ -9,6 +9,7 @@ import { format } from "prettier";
 // - 엠블렘 묶음 에디셔널 잠재옵션: 장비 여러 개가 표 두 개를 나눠 씀 → 표 단위로 levels "180"·"200"에 저장
 //   "180": 200제 외 엠블렘, 보조무기(180제만 에디셔널 부여 가능)
 //   "200": 200제 엠블렘, 감시자의 눈(반지), 모방된 신의 매듭(목걸이) — 슬롯이 아니라 아이템 이름으로 매핑
+// - 벨트 잠재옵션·에디셔널 잠재옵션: 200레벨만
 // - 엠블렘 묶음 잠재옵션: 같은 방식 — "180": 180제 엠블렘 / "200": 에디셔널과 같은 대상 (보조무기는 별도 표)
 // 큐브 시뮬레이터(확률)·마스터리 보너스 역산(수치) 공용 데이터
 // 실행: node scripts/build-potential-data.mjs
@@ -60,6 +61,18 @@ const SOURCES = [
     },
     minLevel: 0,
   },
+  {
+    url: "https://m.nexon.com/probability/5803?language=ko",
+    output: "potential/belt.json",
+    slot: "벨트",
+    minLevel: 200,
+  },
+  {
+    url: "https://m.nexon.com/probability/6264?language=ko",
+    output: "additional-potential/belt.json",
+    slot: "벨트",
+    minLevel: 200,
+  },
 ];
 // 표 헤더 첫 칸 — 잠재·에디셔널 페이지 표기가 다름
 const HEADER_LABELS = ["잠재옵션등급", "에디셔널잠재능력등급"];
@@ -84,6 +97,8 @@ const STAT_KEYS = {
   최대MP: "maxMp",
   HP회복력: "hpRecovery",
   MP회복력: "mpRecovery",
+  보스공격력: "bossDamage",
+  경험치획득량: "expGain",
 };
 
 const decode = (s) =>

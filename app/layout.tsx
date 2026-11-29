@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 // 한글 포함 Pretendard 를 unicode-range 조각으로 나눠, 페이지에 쓰인 글자의 조각만 내려받음
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@/_app/styles/globals.css";
@@ -128,7 +127,6 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
-        <Analytics />
       </body>
     </html>
   );

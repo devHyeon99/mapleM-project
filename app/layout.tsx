@@ -80,6 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const isProd = process.env.NODE_ENV === "production";
+  const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
   return (
     <html lang="ko" suppressHydrationWarning>
@@ -124,6 +125,15 @@ export default function RootLayout({
         {isProd && (
           <Script
             src="https://openapi.nexon.com/js/analytics.js?app_id=241136"
+            strategy="afterInteractive"
+          />
+        )}
+
+        {/* Cloudflare Web Analytics (프로덕션 + 토큰 설정 시만) */}
+        {isProd && cfBeaconToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
             strategy="afterInteractive"
           />
         )}

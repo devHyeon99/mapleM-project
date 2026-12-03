@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   formatMasteryValue,
-  inferPotentialPoints,
   resolvePotentialMastery,
 } from "./resolvePotentialMastery";
 
@@ -111,6 +110,39 @@ describe("resolvePotentialMastery", () => {
     ).toEqual([null, null]);
   });
 
+  it("한벌옷도 잠재·에디셔널 줄별 보너스를 역산한다", () => {
+    const overall200 = {
+      ...weapon200,
+      itemName: "아케인셰이드 나이트슈트",
+      slotName: "한벌옷",
+    };
+    // 12.8 = 10.8 + 1포인트
+    expect(
+      resolvePotentialMastery({
+        ...overall200,
+        points: 1,
+        options: opts(
+          ["보스 방어력", "12.8%"],
+          ["최대 HP", "16589"],
+          ["최대 MP", "5962"],
+        ),
+      }),
+    ).toEqual([{ base: 10.8, bonus: 2 }, null, null]);
+    // 16 = 14 + 1포인트
+    expect(
+      resolvePotentialMastery({
+        ...overall200,
+        kind: "additional",
+        points: 1,
+        options: opts(
+          ["보스 공격력", "16%"],
+          ["최대 HP", "12441"],
+          ["치명타 저항", "7.3%"],
+        ),
+      }),
+    ).toEqual([{ base: 14, bonus: 2 }, null, null]);
+  });
+
   it("한 줄에 최대 2포인트까지만 분배한다", () => {
     // 첫째 줄 12.4 + 3포인트 / 셋째 줄 14.4 + 1포인트 분배는 줄당 상한 초과라 제외
     expect(
@@ -146,6 +178,25 @@ describe("resolvePotentialMastery", () => {
     ).toEqual([null, null, null]);
   });
 
+  it("옵션·수치가 같은 줄끼리 자리만 바뀌는 분배는 앞 줄에 표기한다", () => {
+    // 14.2는 기본값이거나 12.2 + 1포인트 — 둘째·셋째 줄 중 어디든 결과가 같음
+    expect(
+      resolvePotentialMastery({
+        kind: "potential",
+        itemName: "앱솔랩스 시프슈트",
+        slotName: "한벌옷",
+        level: 180,
+        grade: "레전더리",
+        points: 1,
+        options: opts(
+          ["아이템 드롭률", "13.2%"],
+          ["아이템 드롭률", "14.2%"],
+          ["아이템 드롭률", "14.2%"],
+        ),
+      }),
+    ).toEqual([null, { base: 12.2, bonus: 2 }, null]);
+  });
+
   it("데이터가 없거나 포인트가 없거나 성립하는 분배가 없으면 null을 준다", () => {
     const options = opts(["물리 대미지", "22.7%"]);
     const base = { ...weapon200, points: 1, options };
@@ -155,49 +206,6 @@ describe("resolvePotentialMastery", () => {
     expect(resolvePotentialMastery({ ...base, level: 150 })).toEqual([null]);
     expect(resolvePotentialMastery({ ...base, points: 0 })).toEqual([null]);
     expect(resolvePotentialMastery({ ...base, points: 5 })).toEqual([null]);
-  });
-});
-
-describe("inferPotentialPoints", () => {
-  const dmg = (...values: string[]) =>
-    opts(...values.map((v) => ["물리 대미지", v] as [string, string]));
-
-  it("다른 프리셋의 같은 아이템과 기본값을 맞춰 포인트 합계를 역산한다", () => {
-    // 기본값 17.78 / 16.10 / 12.74 — 활성 프리셋은 1포인트(첫 줄)
-    const siblings = [
-      { points: 1, options: dmg("19.78%", "16.10%", "12.74%") },
-    ];
-    expect(
-      inferPotentialPoints({
-        ...weapon200,
-        options: dmg("19.78%", "18.10%", "14.74%"),
-        siblings,
-      }),
-    ).toBe(3);
-  });
-
-  it("활성 프리셋보다 적게 투자한 경우도 역산한다", () => {
-    // 기본값 17.78 / 16.10 / 12.74 — 활성 프리셋은 3포인트(첫 줄 2·둘째 줄 1)
-    const siblings = [
-      { points: 3, options: dmg("21.78%", "18.10%", "12.74%") },
-    ];
-    expect(
-      inferPotentialPoints({
-        ...weapon200,
-        options: dmg("19.78%", "16.10%", "12.74%"),
-        siblings,
-      }),
-    ).toBe(1);
-  });
-
-  it("참고할 아이템이 없어 합계가 갈리면 undefined", () => {
-    expect(
-      inferPotentialPoints({
-        ...weapon200,
-        options: dmg("19.78%", "18.10%", "14.74%"),
-        siblings: [],
-      }),
-    ).toBeUndefined();
   });
 });
 

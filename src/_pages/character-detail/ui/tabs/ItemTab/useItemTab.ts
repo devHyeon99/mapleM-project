@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  sortItems,
-  sortItemsForList,
-  withInferredMastery,
-} from "@/entities/item";
+import { sortItems, sortItemsForList } from "@/entities/item";
 import { getActiveEquipmentSets } from "@/entities/set-effect";
 import type { CharacterItemTabData } from "../../../model/item-tab";
 
@@ -58,16 +54,11 @@ export const useItemTab = (data: CharacterItemTabData) => {
       : fallbackAndroidPresetNo;
 
   // 현재 선택된 장비 프리셋의 장비 목록
-  // 비활성 프리셋은 mastery_info가 비어 와서 다른 프리셋의 같은 아이템과 비교해 역산
-  const itemPool = [
-    ...(equippedItems ?? []),
-    ...(presetList?.flatMap((preset) => preset.item_equipment) ?? []),
-  ];
-  const currentPresetItems = (
+  // 비활성 프리셋은 API가 mastery_info를 null로 줘서 마스터리 보너스 표기 안 됨 (역산은 해석이 갈려 하지 않음)
+  const currentPresetItems =
     presetList?.find((preset) => preset.preset_no === effectiveSelectedPreset)
       ?.item_equipment ??
-    (effectiveSelectedPreset === activePresetNo ? equippedItems : [])
-  ).map((item) => withInferredMastery(item, itemPool));
+    (effectiveSelectedPreset === activePresetNo ? equippedItems : []);
 
   // 현재 선택된 안드로이드 프리셋 데이터
   const currentAndroidPreset = androidPresetList?.find(

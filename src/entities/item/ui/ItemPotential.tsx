@@ -11,7 +11,7 @@ interface Props {
 
 export const ItemPotential = ({ item }: Props) => {
   const options = item.item_potential_option ?? [];
-  // 마스터리 대상 장비 중 확률표 데이터가 있는 슬롯(현재 무기)만 줄별 보너스 표기
+  // 마스터리 대상 장비 중 확률표 데이터가 있는 슬롯(현재 무기·한벌옷)만 줄별 보너스 표기
   const bonuses = resolveItemMastery(item, "potential");
 
   return (

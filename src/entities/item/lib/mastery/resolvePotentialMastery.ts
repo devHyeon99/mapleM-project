@@ -1,4 +1,6 @@
+import overallAdditionalPotential from "../../model/data/additional-potential/overall-top-bottom.json";
 import weaponAdditionalPotential from "../../model/data/additional-potential/weapon.json";
+import overallPotential from "../../model/data/potential/overall.json";
 import weaponPotential from "../../model/data/potential/weapon.json";
 import { POTENTIAL_GRADE_MAP } from "../grade/gradeConstants";
 import { parseNumericOptionValue } from "../options/parseOptionValues";
@@ -17,9 +19,13 @@ interface PotentialTable {
 
 export type PotentialKind = "potential" | "additional";
 
+// 마스터리 대상 시리즈 중 확률표가 있는 슬롯 — 한벌옷은 앱솔랩스·아케인셰이드만 해당
 const TABLES: Record<PotentialKind, Record<string, PotentialTable>> = {
-  potential: { 무기: weaponPotential },
-  additional: { 무기: weaponAdditionalPotential },
+  potential: { 무기: weaponPotential, 한벌옷: overallPotential },
+  additional: {
+    무기: weaponAdditionalPotential,
+    한벌옷: overallAdditionalPotential,
+  },
 };
 
 // 마스터리 포인트 1당 증가량 (%p) — 잠재·에디셔널 공통, % 옵션에만 적용
@@ -53,23 +59,19 @@ interface PotentialItem {
   level: number | undefined;
   grade: string | null | undefined;
 }
-interface PotentialVariant {
-  points?: number;
-  options: ItemOption[];
-}
-
 // 옵션 한 줄에 넣을 수 있는 최대 포인트
 const MAX_POINTS_PER_LINE = 2;
 
 /**
- * 같은 아이템의 여러 상태(variants)를 동시에 만족하는 포인트 분배 탐색
- * - 줄마다 기본값은 모든 상태에서 공통이라 각 상태의 후보 기본값 교집합만 사용
- * - points가 있는 상태는 줄별 포인트 합계가 points와 일치해야 함
- * - 반환: 해별 첫 번째 상태의 줄별 포인트 (데이터 없음은 null)
+ * 줄별 포인트 분배 탐색
+ * - 줄마다 수치 − 포인트×증가량이 확률표 유효 수치가 되는 기본값만 후보
+ * - 줄별 포인트 합계가 points와 일치하는 분배만 해로 사용
+ * - 반환: 해별 줄별 포인트 (데이터 없음은 null)
  */
 function solvePotentialMastery(
   { kind, itemName, slotName, level, grade }: PotentialItem,
-  variants: PotentialVariant[],
+  points: number,
+  options: ItemOption[],
 ): { solutions: number[][]; step: number } | null {
   const series = MASTERY_SERIES.find(({ prefix }) =>
     itemName.startsWith(prefix),
@@ -86,13 +88,12 @@ function solvePotentialMastery(
     .filter((sides) => sides !== undefined);
   if (tables.length === 0) return null;
 
-  const [main] = variants;
-  const values = variants.map((v) =>
-    v.options.map((opt) => parseNumericOptionValue(opt.option_value)),
+  const values = options.map((opt) =>
+    parseNumericOptionValue(opt.option_value),
   );
 
-  // 줄마다 모든 상태에서 성립하는 기본값 후보
-  const bases = main.options.map((opt, i) => {
+  // 줄마다 성립하는 기본값 후보
+  const bases = options.map((opt, i) => {
     const key = Object.entries(table.options).find(
       ([, meta]) => meta.label === compact(opt.option_name ?? ""),
     )?.[0];
@@ -105,17 +106,13 @@ function solvePotentialMastery(
     );
     // 고정 수치 옵션(최대 HP 등)은 포인트 대상 아님
     const isPercent = key !== undefined && table.options[key].unit === "%";
-    return variants.reduce<number[] | null>((acc, v, k) => {
-      const list: number[] = [];
-      const maxPoints = isPercent
-        ? Math.min(v.points ?? MAX_POINTS_PER_LINE, MAX_POINTS_PER_LINE)
-        : 0;
-      for (let p = 0; p <= maxPoints; p++) {
-        const base = round2(values[k][i] - p * tier.step);
-        if (valid.has(base)) list.push(base);
-      }
-      return acc ? acc.filter((b) => list.includes(b)) : list;
-    }, null)!;
+    const maxPoints = isPercent ? Math.min(points, MAX_POINTS_PER_LINE) : 0;
+    const list: number[] = [];
+    for (let p = 0; p <= maxPoints; p++) {
+      const base = round2(values[i] - p * tier.step);
+      if (valid.has(base)) list.push(base);
+    }
+    return list;
   });
 
   // 기본값 조합 완전 탐색 (줄 3개·후보 몇 개라 소량)
@@ -125,14 +122,11 @@ function solvePotentialMastery(
       for (const b of bases[i]) walk(i + 1, [...picked, b]);
       return;
     }
-    const pointsOf = (k: number) =>
-      picked.map((b, j) => Math.round((values[k][j] - b) / tier.step));
-    const ok = variants.every(
-      (v, k) =>
-        v.points === undefined ||
-        pointsOf(k).reduce((a, b) => a + b, 0) === v.points,
+    const linePoints = picked.map((b, j) =>
+      Math.round((values[j] - b) / tier.step),
     );
-    if (ok) solutions.push(pointsOf(0));
+    if (linePoints.reduce((a, b) => a + b, 0) === points)
+      solutions.push(linePoints);
   };
   walk(0, []);
   return { solutions, step: tier.step };
@@ -142,6 +136,7 @@ function solvePotentialMastery(
  * 잠재·에디셔널 잠재옵션 각 줄의 마스터리 보너스 역산
  * - 줄 수치 − 포인트×증가량이 확률표의 유효 수치가 되는 분배만 후보로 사용
  * - 모든 후보에서 포인트가 같은 줄만 확정, 그 외·데이터 없음은 null
+ * - 옵션·수치가 같은 둘째·셋째 줄끼리 포인트 자리만 바뀐 후보는 같은 상태로 보고 앞 줄에 몰아 표기
  */
 export function resolvePotentialMastery({
   points,
@@ -153,49 +148,34 @@ export function resolvePotentialMastery({
 }): (MasteryLineBonus | null)[] {
   const none = options.map(() => null);
   if (!points) return none;
-  const result = solvePotentialMastery(item, [{ points, options }]);
+  const result = solvePotentialMastery(item, points, options);
   if (!result || result.solutions.length === 0) return none;
 
-  const { solutions, step } = result;
+  const { step } = result;
   const values = options.map((opt) =>
     parseNumericOptionValue(opt.option_value),
   );
+  // 같은 확률표(둘째·셋째 줄)·같은 옵션·같은 수치인 줄 묶음 — 첫째 줄은 확률표가 달라 제외
+  const sameLineKey = options.map((opt, i) =>
+    i === 0 ? null : `${compact(opt.option_name ?? "")}|${values[i]}`,
+  );
+  // 묶음 안에서 포인트를 큰 순서로 앞 줄부터 재배치해 자리만 바뀐 후보를 하나로 통일
+  const solutions = result.solutions.map((s) => {
+    const out = [...s];
+    for (const key of new Set(sameLineKey)) {
+      if (key === null) continue;
+      const lines = sameLineKey.flatMap((k, i) => (k === key ? [i] : []));
+      const sorted = lines.map((i) => s[i]).sort((a, b) => b - a);
+      lines.forEach((line, k) => (out[line] = sorted[k]));
+    }
+    return out;
+  });
   return values.map((value, i) => {
     const p = solutions[0][i];
     if (p === 0 || solutions.some((s) => s[i] !== p)) return null;
     const bonus = round2(p * step);
     return { base: round2(value - bonus), bonus };
   });
-}
-
-/**
- * 마스터리 정보가 없는 아이템(비활성 프리셋)의 잠재·에디셔널 포인트 합계 역산
- * - 다른 프리셋·장착 목록의 같은 아이템과 기본값이 같다는 전제로 함께 계산
- * - 합계가 하나로 정해지지 않으면 undefined
- */
-export function inferPotentialPoints({
-  options,
-  siblings,
-  ...item
-}: PotentialItem & {
-  options: ItemOption[];
-  siblings: PotentialVariant[];
-}): number | undefined {
-  const sameLines = (v: PotentialVariant) =>
-    v.options.length === options.length &&
-    v.options.every(
-      (opt, i) =>
-        compact(opt.option_name ?? "") ===
-        compact(options[i].option_name ?? ""),
-    );
-  const result = solvePotentialMastery(item, [
-    { options },
-    ...siblings.filter(sameLines),
-  ]);
-  const sums = new Set(
-    result?.solutions.map((s) => s.reduce((a, b) => a + b, 0)),
-  );
-  return sums.size === 1 ? [...sums][0] : undefined;
 }
 
 // "22.7%(20.7%+2%)" 형식
@@ -243,54 +223,3 @@ export const resolveItemMastery = (
     points: item.mastery_info?.[FIELDS[kind].point],
     options: item[FIELDS[kind].options] ?? [],
   });
-
-/**
- * 비활성 프리셋 아이템에 역산한 잠재·에디셔널 포인트를 채운 사본
- * - API가 활성 프리셋 아이템에만 mastery_info를 주는 문제 보완
- * - pool: 장착 목록 + 전체 프리셋 아이템 (같은 이름·슬롯·등급만 참고)
- */
-export function withInferredMastery(
-  item: CharacterItemEquipment,
-  pool: CharacterItemEquipment[],
-): CharacterItemEquipment {
-  if (item.mastery_info) return item;
-  const infer = (kind: PotentialKind) => {
-    const { options, grade, point } = FIELDS[kind];
-    if (!item[options]?.length) return 0;
-    const siblings = pool
-      .filter(
-        (other) =>
-          other !== item &&
-          other.item_name === item.item_name &&
-          other.item_equipment_slot_name === item.item_equipment_slot_name &&
-          other[grade] === item[grade] &&
-          other[options]?.length,
-      )
-      .map((other) => ({
-        points: other.mastery_info?.[point],
-        options: other[options],
-      }));
-    return (
-      inferPotentialPoints({
-        ...toPotentialItem(item, kind),
-        options: item[options],
-        siblings,
-      }) ?? 0
-    );
-  };
-  const potential = infer("potential");
-  const additional = infer("additional");
-  if (!potential && !additional) return item;
-  // 잠재·에디셔널 외 포인트는 알 수 없어 0 — 화면에서 표시 생략됨
-  return {
-    ...item,
-    mastery_info: {
-      mastery_level: 0,
-      mastery_exp: 0,
-      base_option_point: 0,
-      potential_option_point: potential,
-      additional_option_point: 0,
-      additional_potential_option_point: additional,
-    },
-  };
-}

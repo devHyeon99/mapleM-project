@@ -10,6 +10,10 @@ import { format } from "prettier";
 //   "180": 200제 외 엠블렘, 보조무기(180제만 에디셔널 부여 가능)
 //   "200": 200제 엠블렘, 감시자의 눈(반지), 모방된 신의 매듭(목걸이) — 슬롯이 아니라 아이템 이름으로 매핑
 // - 벨트 잠재옵션·에디셔널 잠재옵션: 200레벨만
+// - 한벌옷 잠재옵션: 160레벨 이상
+// - 한벌옷·상하의 에디셔널 잠재옵션: 표 하나를 같이 씀, 170~200 전체
+//   170제 루타비스(상의·하의)도 에디셔널 부여 가능해 표에 상하의가 같이 표기됨
+//   유니크 루타비스는 에디셔널 유니크까지, 레전더리 루타비스는 레전더리까지 — 등급 상한은 쓰는 쪽에서 처리
 // - 기계심장 잠재옵션: levels key가 레벨이 아니라 기계심장 등급(2·3·5), 유니크까지만 존재
 //   API에 등급 필드가 없어 heart_name으로 매핑 필요
 // - 기타(링) 잠재옵션: 레벨 구분이 없어 levels "0" 하나에 저장, 유니크까지만 존재
@@ -86,6 +90,18 @@ const SOURCES = [
     url: "https://m.nexon.com/probability/5809?language=ko",
     output: "potential/ring.json",
     headerLevels: { 링: 0 },
+    minLevel: 0,
+  },
+  {
+    url: "https://m.nexon.com/probability/5798?language=ko",
+    output: "potential/overall.json",
+    slot: "한벌옷",
+    minLevel: 160,
+  },
+  {
+    url: "https://m.nexon.com/probability/6259?language=ko",
+    output: "additional-potential/overall-top-bottom.json",
+    slot: "한벌옷,상하의",
     minLevel: 0,
   },
 ];

@@ -1,10 +1,10 @@
 export const ALL_WORLD_NAME = "전체" as const;
 
 /**
- * 챌린저스 한시 월드 운영 여부. 서버 운영 기간(이벤트)에만 true 로 켬 (2026-10-01 종료).
+ * 챌린저스 한시 월드 운영 여부. 서버 운영 기간(이벤트)에만 true 로 켬 (2026-10-01 종료, 2026-12-03 재오픈).
  * false 면 월드 목록·랭킹 분기에서 빠지고, 슬러그 매핑·이미지는 링크 보존을 위해 그대로 둠
  */
-export const CHALLENGERS_ACTIVE = false;
+export const CHALLENGERS_ACTIVE = true;
 
 export const WORLD_NAMES = [
   ALL_WORLD_NAME,
